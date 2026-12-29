@@ -12,10 +12,13 @@ APT_PACKAGES=(
   fonts-noto-core
   fonts-noto-ui-core
   fonts-lohit-deva
+  fonts-sil-annapurna
   fonts-inter
   fonts-roboto
   fonts-montserrat
   fonts-lato
+  fonts-open-sans
+  fonts-bebas-neue
   libcairo2
 )
 
@@ -32,8 +35,8 @@ if [ ${#MISSING_APT[@]} -gt 0 ]; then
   fc-cache -f
 fi
 
-if ! python3 -c "import PIL, cv2, numpy, pydub, matplotlib, cairosvg" >/dev/null 2>&1; then
-  python3 -m pip install --no-input --quiet pillow numpy opencv-python-headless pydub matplotlib cairosvg
+if ! python3 -c "import PIL, cv2, numpy, pydub, matplotlib, cairosvg, scipy, faster_whisper, shapely" >/dev/null 2>&1; then
+  python3 -m pip install --no-input --quiet pillow numpy opencv-python-headless pydub matplotlib cairosvg scipy faster-whisper shapely
 fi
 
 # Verify core toolchain and typography readiness
@@ -41,7 +44,8 @@ command -v ffmpeg >/dev/null
 command -v ffprobe >/dev/null
 command -v convert >/dev/null
 command -v sox >/dev/null
-python3 -c "import PIL, cv2, numpy, pydub, matplotlib, cairosvg"
+python3 -c "import PIL, cv2, numpy, pydub, matplotlib, cairosvg, scipy, faster_whisper, shapely"
 fc-match "Noto Sans Devanagari" | grep -qi "NotoSansDevanagari"
 fc-match "Inter" | grep -qi "Inter"
+fc-match "Bebas Neue" | grep -qi "BebasNeue"
 echo "One day video editing studio environment ready."

@@ -60,3 +60,12 @@ Never deliver an edit directly from the timeline—**always inspect the exported
 3. **Text & Captions Gate:** Every name, designation, date, number, and map label checked against written sources; zero placeholders; synced UTF-8 captions with readable dwell time.
 4. **Legal & Brand Gate:** Cleared media/music licenses; sensitive faces/plates/documents masked; brand colors/fonts/disclaimers accurate.
 5. **File & Spec Gate:** Exported container, codec, pixel format (`yuv420p`), constant frame rate, aspect ratio, audio sample rate (`48 kHz`), and playback integrity verified from first frame to last.
+
+## Studio Automation Helpers (Available in `One-day/scripts/`)
+
+When executing an approved video edit in this workspace, prefer these pre-verified helpers:
+- `scripts/render_overlay.py` — Render 32-bit transparent RGBA PNG overlays (`lower-third`, `highlight-label`, `chapter-card`, `quote-card`) with Hindi + English typography via headless Chrome.
+- `scripts/srt_to_ass.py` — Convert `.srt` captions to Devanagari-safe `1080p` `.ass` subtitles (`standard` or `kinetic` mode, `16:9` or `9:16`).
+- `scripts/audio_analyze.py` — Auto-transcribe speech with timestamps (`transcribe`), detect musical beat onsets (`beats`), and mix voiceover + sidechain-ducked music (`mix`).
+- `scripts/qc_audit.py` — Automated 5-Gate QC (`ffprobe`, `blackdetect`, `freezedetect`, `ebur128`, plus a visual timestamped contact sheet PNG).
+
