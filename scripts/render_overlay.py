@@ -39,6 +39,25 @@ def build_html(kind: str, width: int, height: int, title: str, subtitle: str, ac
           <div style="color:#ffffff;font-size:64px;font-weight:800;line-height:1.2;">{t}</div>
           {f'<div style="color:#cbd5e1;font-size:30px;font-weight:500;margin-top:16px;">{s}</div>' if s else ''}
         </div>"""
+    elif kind == "callout-stat":
+        body = f"""
+        <div style="position:absolute;right:{safe_x}px;top:{max(safe_y, 84)}px;
+          background:rgba(15,23,42,0.92);border-right:6px solid {accent};
+          padding:24px 36px;max-width:{int(width * 0.48)}px;text-align:right;
+          box-shadow:0 12px 32px rgba(0,0,0,0.45);">
+          <div style="color:{accent};font-size:64px;font-weight:800;line-height:1.1;">{t}</div>
+          {f'<div style="color:#e2e8f0;font-size:24px;font-weight:600;margin-top:8px;line-height:1.3;">{s}</div>' if s else ''}
+        </div>"""
+    elif kind == "dateline-pill":
+        body = f"""
+        <div style="position:absolute;left:{safe_x}px;top:{max(safe_y, 64)}px;
+          display:inline-flex;align-items:center;gap:12px;
+          background:rgba(15,23,42,0.90);border:2px solid rgba(255,255,255,0.16);
+          border-left:5px solid {accent};padding:10px 22px;
+          box-shadow:0 8px 20px rgba(0,0,0,0.38);">
+          <span style="color:#ffffff;font-size:24px;font-weight:700;letter-spacing:0.06em;">{t}</span>
+          {f'<span style="color:{accent};font-size:22px;font-weight:600;">{s}</span>' if s else ''}
+        </div>"""
     else:  # quote-card
         body = f"""
         <div style="position:absolute;left:{safe_x}px;right:{safe_x}px;bottom:140px;
@@ -67,7 +86,7 @@ def build_html(kind: str, width: int, height: int, title: str, subtitle: str, ac
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Render transparent RGBA PNG overlay via headless Chrome.")
-    parser.add_argument("--kind", choices=["lower-third", "highlight-label", "chapter-card", "quote-card"], required=True)
+    parser.add_argument("--kind", choices=["lower-third", "highlight-label", "chapter-card", "callout-stat", "dateline-pill", "quote-card"], required=True)
     parser.add_argument("--title", required=True)
     parser.add_argument("--subtitle", default="")
     parser.add_argument("--accent", default="#F59E0B")
