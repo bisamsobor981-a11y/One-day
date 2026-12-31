@@ -5,6 +5,7 @@ set -euo pipefail
 sed -i '/case \$- in/,/esac/d' ~/.bashrc 2>/dev/null || true
 
 APT_PACKAGES=(
+  blender
   ffmpeg
   imagemagick
   sox
@@ -40,6 +41,7 @@ if ! python3 -c "import PIL, cv2, numpy, pydub, matplotlib, cairosvg, scipy, fas
 fi
 
 # Verify core toolchain and typography readiness
+command -v blender >/dev/null
 command -v ffmpeg >/dev/null
 command -v ffprobe >/dev/null
 command -v convert >/dev/null

@@ -53,6 +53,12 @@ Load the exact manual needed for the task (via `get_skill_resources` or reading 
   - Vocal EQ/compression chain, LUFS/dBTP loudness tables, Rec.709 & EBU R103 scopes, H.264/ProRes export specs, automated FFmpeg QC/mastering commands, and final pass/fail delivery gate.
 - **Viewer Psychology & Retention Engineering:** [06-viewer-psychology-retention.md](./references/06-viewer-psychology-retention.md)
   - First-8s banger hook & 30s curve, 3-tier Zeigarnik open loops, Dual-Coding / Cognitive Load balance, tactile collage cadence, micro-SFX timing, and pre-edit VO diagnostic criteria.
+- **2026 Viral Character & Crystal-Clear Visuals:** [07-2026-viral-styles-character-visuals.md](./references/07-2026-viral-styles-character-visuals.md)
+  - 7 dominating Reels/Shorts formats (Zack D Films/Fern 3D diorama, 2D/3D hybrid parallax, `CharAI`/ink acting, White Minimal/Dark Glass, News forensic doc, AI Twin multi-shot), `2×` SSAA clarity laws, 31 character emotions, and acting cadence.
+- **Claude, Blender & GPT 3D/Code Pipelines:** [08-claude-blender-gpt-3d-pipelines.md](./references/08-claude-blender-gpt-3d-pipelines.md)
+  - Deterministic `window.seek(t)` (`HyperFrames`/Three.js/Remotion), headless Blender `bpy` Cycles CPU recipes across 14 art styles, and GPT 6-dimension video forensics & clean-plate prompt hygiene.
+- **Horror Storytelling & Visual Character Mastery:** [09-horror-storytelling-mastery.md](./references/09-horror-storytelling-mastery.md)
+  - High-level animated/3D horror craft (`Wansee` / `Llama Arts` / `Khooni Monday` / `Fern`-tier dark 3D): midnight cold opens, volumetric fog/flashlight rigs, multi-scene victim/entity identity locks, slow dolly creep & Dutch tilts, sub-bass dread + 1s silence-drop scares, and chilling Devanagari styling.
 
 ## Non-Negotiable 5-Gate Quality Control (Before Every Final Delivery)
 
