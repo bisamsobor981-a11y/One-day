@@ -13,10 +13,25 @@ from scipy.signal import find_peaks
 def cmd_transcribe(args: argparse.Namespace) -> int:
     from faster_whisper import WhisperModel
 
+    with tempfile.TemporaryDirectory() as tmpdir:
+        wav_path = Path(tmpdir) / "whisper_16k.wav"
+        subprocess.run([
+            "ffmpeg", "-y", "-nostdin", "-i", str(args.audio),
+            "-ac", "1", "-ar", "16000", "-c:a", "pcm_s16le", str(wav_path)
+        ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        with wave.open(str(wav_path), "rb") as wf:
+            raw = wf.readframes(wf.getnframes())
+    samples = np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768.0
+
+    prompt = getattr(args, "initial_prompt", None)
+    if not prompt and args.language == "hi":
+        prompt = "यह एक हिंदी डॉक्यूमेंट्री और जानकारीपूर्ण वीडियो है। कृपया साफ देवनागरी लिपि में लिखें।"
+
     model = WhisperModel(args.model, device="cpu", compute_type="int8")
     segments_iter, info = model.transcribe(
-        str(args.audio),
+        samples,
         language=args.language,
+        initial_prompt=prompt,
         word_timestamps=True,
         vad_filter=True,
     )
@@ -119,6 +134,7 @@ def main() -> int:
     p_tr.add_argument("--out-srt", type=Path, default=None)
     p_tr.add_argument("--language", default=None, help="ISO code like hi or en (auto-detect if omitted)")
     p_tr.add_argument("--model", default="base")
+    p_tr.add_argument("--initial-prompt", default=None, help="Optional script/vocabulary prompt (auto Devanagari if --language hi)")
 
     p_bt = sub.add_parser("beats", help="Detect music onset/beat timestamps in seconds")
     p_bt.add_argument("audio", type=Path)

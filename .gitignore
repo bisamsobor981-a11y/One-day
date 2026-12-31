@@ -1,0 +1,9 @@
+# Exported renders & large local media binaries
+exports/*.mp4
+exports/*.mov
+exports/*.mkv
+exports/*.wav
+exports/*.mp3
+*.pyc
+__pycache__/
+.venv/

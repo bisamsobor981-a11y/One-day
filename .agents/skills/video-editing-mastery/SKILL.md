@@ -51,6 +51,14 @@ Load the exact manual needed for the task (via `get_skill_resources` or reading 
   - 4-phase emotional arc, silence-to-swell turning points, voice-over-first sidechain ducking (`-10` to `-15 dB`), risers/impacts, kinetic typography, and 9:16 vs 16:9 safe zones.
 - **Audio, Color, Export & 5-Gate Technical QC:** [05-audio-color-technical-qc.md](./references/05-audio-color-technical-qc.md)
   - Vocal EQ/compression chain, LUFS/dBTP loudness tables, Rec.709 & EBU R103 scopes, H.264/ProRes export specs, automated FFmpeg QC/mastering commands, and final pass/fail delivery gate.
+- **Viewer Psychology & Retention Engineering:** [06-viewer-psychology-retention.md](./references/06-viewer-psychology-retention.md)
+  - First-8s banger hook & 30s curve, 3-tier Zeigarnik open loops, Dual-Coding / Cognitive Load balance, tactile collage cadence, micro-SFX timing, and pre-edit VO diagnostic criteria.
+- **2026 Viral Character & Crystal-Clear Visuals:** [07-2026-viral-styles-character-visuals.md](./references/07-2026-viral-styles-character-visuals.md)
+  - 7 dominating Reels/Shorts formats (Zack D Films/Fern 3D diorama, 2D/3D hybrid parallax, `CharAI`/ink acting, White Minimal/Dark Glass, News forensic doc, AI Twin multi-shot), `2×` SSAA clarity laws, 31 character emotions, and acting cadence.
+- **Claude, Blender & GPT 3D/Code Pipelines:** [08-claude-blender-gpt-3d-pipelines.md](./references/08-claude-blender-gpt-3d-pipelines.md)
+  - Deterministic `window.seek(t)` (`HyperFrames`/Three.js/Remotion), headless Blender `bpy` Cycles CPU recipes across 14 art styles, and GPT 6-dimension video forensics & clean-plate prompt hygiene.
+- **Horror Storytelling & Visual Character Mastery:** [09-horror-storytelling-mastery.md](./references/09-horror-storytelling-mastery.md)
+  - High-level animated/3D horror craft (`Wansee` / `Llama Arts` / `Khooni Monday` / `Fern`-tier dark 3D): midnight cold opens, volumetric fog/flashlight rigs, multi-scene victim/entity identity locks, slow dolly creep & Dutch tilts, sub-bass dread + 1s silence-drop scares, and chilling Devanagari styling.
 
 ## Non-Negotiable 5-Gate Quality Control (Before Every Final Delivery)
 
@@ -64,7 +72,10 @@ Never deliver an edit directly from the timeline—**always inspect the exported
 ## Studio Automation Helpers (Available in `One-day/scripts/`)
 
 When executing an approved video edit in this workspace, prefer these pre-verified helpers:
-- `scripts/render_overlay.py` — Render 32-bit transparent RGBA PNG overlays (`lower-third`, `highlight-label`, `chapter-card`, `quote-card`) with Hindi + English typography via headless Chrome.
+- `scripts/vo_audit.py` — Honest raw voiceover quality gate (SNR, clipping, 50/60 Hz hum, spectral balance, loudness, hook speed, and long-pause timestamps).
+- `scripts/cutout.py` — AI background removal (`rembg`) + paper-collage outline + cinema drop shadow transparent RGBA PNG generator.
+- `scripts/sfx_pack.py` — Generate royalty-free `48 kHz` studio SFX stems (`whoosh_soft`, `whoosh_fast`, `sub_impact`, `riser_4s`, `pop_tick`, `paper_flick`, `type_click`).
+- `scripts/render_overlay.py` — Render 32-bit transparent RGBA PNG overlays (`lower-third`, `highlight-label`, `chapter-card`, `callout-stat`, `dateline-pill`, `quote-card`) with Hindi + English typography via headless Chrome.
 - `scripts/srt_to_ass.py` — Convert `.srt` captions to Devanagari-safe `1080p` `.ass` subtitles (`standard` or `kinetic` mode, `16:9` or `9:16`).
 - `scripts/audio_analyze.py` — Auto-transcribe speech with timestamps (`transcribe`), detect musical beat onsets (`beats`), and mix voiceover + sidechain-ducked music (`mix`).
 - `scripts/qc_audit.py` — Automated 5-Gate QC (`ffprobe`, `blackdetect`, `freezedetect`, `ebur128`, plus a visual timestamped contact sheet PNG).
